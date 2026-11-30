@@ -41,6 +41,8 @@ module Llm
         RequestStore.fetch(:semantic_search_runtime) { Llm::Runtime.for(:semantic_search) }
       end
 
+      QUERY_EMBEDDING_TIMEOUT = 3.seconds
+
       # Memoized per request: the query filter and the similarity sort both need it.
       def self.query_vector(query)
         RequestStore.fetch([:semantic_search_query_vector, query]) { fetch_query_vector(query) }
@@ -60,7 +62,9 @@ module Llm
 
       private_class_method def self.embed(query)
         vector = runtime.embed(query,
-                               dimensions: active_semantic_index.requested_dimensions).vectors
+                               dimensions: active_semantic_index.requested_dimensions,
+                               timeout: QUERY_EMBEDDING_TIMEOUT.to_i,
+                               max_retries: 0).vectors
         WorkPackageEmbedding.vector_literal(vector) if vector.present?
       rescue Llm::Errors::Error
         nil
