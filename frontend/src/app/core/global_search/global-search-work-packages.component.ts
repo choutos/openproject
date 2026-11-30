@@ -44,6 +44,7 @@ import { IsolatedQuerySpace } from 'core-app/features/work-packages/directives/q
 import {
   WorkPackageViewFiltersService,
 } from 'core-app/features/work-packages/routing/wp-view-base/view-services/wp-view-filters.service';
+import { WorkPackageFiltersService } from 'core-app/features/work-packages/components/filters/wp-filters/wp-filters.service';
 import { UntilDestroyedMixin } from 'core-app/shared/helpers/angular/until-destroyed.mixin';
 import {
   WorkPackageIsolatedQuerySpaceDirective,
@@ -67,9 +68,9 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
 
   @Input() public scope:'all'|'current_project'|'';
 
-  @Input() public searchMode:'semantic'|'text' = 'text';
-
   @Input() public semanticSearchAvailable = false;
+
+  @Input() public keywordSearch = false;
 
   public queryProps:Partial<QueryRequestParams>;
 
@@ -78,6 +79,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
   readonly I18n= inject(I18nService);
   readonly halResourceService= inject(HalResourceService);
   readonly wpTableFilters= inject(WorkPackageViewFiltersService);
+  readonly wpFiltersService = inject(WorkPackageFiltersService);
   readonly querySpace= inject(IsolatedQuerySpace);
   readonly currentProject= inject(CurrentProjectService);
   readonly cdRef= inject(ChangeDetectorRef);
@@ -98,17 +100,22 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
   }
 
   ngOnInit():void {
-    this.wpTableFilters.semanticSearchAvailable = this.semanticSearchAvailable;
-    this.wpTableFilters.semanticSearchEnabled = this.isSemanticSearch;
+    this.wpTableFilters.keywordSearchAvailable = this.semanticSearchAvailable;
+    this.wpTableFilters.keywordSearchEnabled = this.keywordSearch;
+    this.wpFiltersService.visible = this.keywordSearch;
     this.setQueryProps();
   }
 
-  public get isSemanticSearch():boolean {
-    return this.searchMode === 'semantic';
+  private get hybridSearch():boolean {
+    return this.semanticSearchAvailable && !this.keywordSearch;
   }
 
-  private get useSemanticSearch():boolean {
-    return this.isSemanticSearch && this.semanticSearchAvailable;
+  private get searchFilterId():string {
+    return this.hybridSearch ? 'hybridSearch' : 'search';
+  }
+
+  private get searchSortBy():[string, string][] {
+    return this.hybridSearch ? [['hybridScore', 'desc']] : [['updatedAt', 'desc']];
   }
 
   private setQueryProps():void {
@@ -125,7 +132,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
       });
     } else if (this.searchTerm.length > 0) {
       filters.push({
-        [this.useSemanticSearch ? 'semanticSearch' : 'search']: {
+        [this.searchFilterId]: {
           operator: '**',
           values: [this.searchTerm],
         },
@@ -154,7 +161,7 @@ export class GlobalSearchWorkPackagesComponent extends UntilDestroyedMixin imple
     this.queryProps = {
       'columns[]': columns,
       filters: JSON.stringify(filters),
-      sortBy: JSON.stringify(this.useSemanticSearch ? [['semanticSimilarity', 'asc']] : [['updatedAt', 'desc']]),
+      sortBy: JSON.stringify(this.searchSortBy),
       showHierarchies: false,
     };
   }

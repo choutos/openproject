@@ -29,14 +29,12 @@
 
 require "spec_helper"
 require_module_spec_helper
-
-RSpec.describe "Search page with semantic search", :skip_csrf,
+RSpec.describe "Search page with hybrid search", :skip_csrf,
                type: :rails_request,
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   let(:admin) { create(:admin) }
   let(:project) { create(:project) }
-
   let(:semantic_index) { create(:semantic_index, :ready) }
 
   before do
@@ -45,7 +43,6 @@ RSpec.describe "Search page with semantic search", :skip_csrf,
            llm_connection: LlmConnection.current,
            feature_key: "semantic_search",
            semantic_index:)
-
     login_as admin
   end
 
@@ -57,25 +54,22 @@ RSpec.describe "Search page with semantic search", :skip_csrf,
     page.find("opce-global-search-work-packages")
   end
 
-  it "marks semantic search as available and maps search_mode=semantic" do
-    get_search_page(search_mode: "semantic")
-
+  it "uses hybrid search" do
+    get_search_page
     expect(component_tag["data-semantic-search-available"]).to eq "true"
-    expect(component_tag["data-search-mode"]).to eq '"semantic"'
+    expect(component_tag["data-keyword-search"]).to eq "false"
   end
 
-  it "defaults to text search mode without search_mode param" do
-    get_search_page
-
-    expect(component_tag["data-search-mode"]).to eq '"text"'
+  it "uses keyword search when requested" do
+    get_search_page(search_mode: "keyword")
+    expect(component_tag["data-semantic-search-available"]).to eq "true"
+    expect(component_tag["data-keyword-search"]).to eq "true"
   end
 
   context "with the feature flag off", with_flag: { semantic_search: false } do
-    it "marks semantic search as unavailable and uses text search" do
-      get_search_page(search_mode: "semantic")
-
+    it "uses text search" do
+      get_search_page
       expect(component_tag["data-semantic-search-available"]).to eq "false"
-      expect(component_tag["data-search-mode"]).to eq '"text"'
     end
   end
 
@@ -84,11 +78,9 @@ RSpec.describe "Search page with semantic search", :skip_csrf,
       allow(OpenProject::Llm::Pgvector).to receive(:available?).and_return(false)
     end
 
-    it "marks semantic search as unavailable and uses text search" do
-      get_search_page(search_mode: "semantic")
-
+    it "uses text search" do
+      get_search_page
       expect(component_tag["data-semantic-search-available"]).to eq "false"
-      expect(component_tag["data-search-mode"]).to eq '"text"'
     end
   end
 end
