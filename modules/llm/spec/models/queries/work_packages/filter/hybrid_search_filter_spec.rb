@@ -146,7 +146,8 @@ RSpec.describe Queries::WorkPackages::Filter::HybridSearchFilter do
       expect(query.results.work_packages).to contain_exactly(both, text_only)
     end
 
-    it "scans the HNSW index iteratively" do
+    it "scans the HNSW index iteratively when there are many candidates" do
+      stub_const("Queries::WorkPackages::Filter::SemanticSearchMixin::EXACT_SEARCH_CANDIDATE_FLOOR", 1)
       allow(WorkPackageEmbedding).to receive(:with_iterative_index_scan).and_call_original
 
       query.results.work_packages.to_a

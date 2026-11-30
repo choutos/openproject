@@ -29,6 +29,8 @@
 
 # Including filters provide #query_vector.
 module Queries::WorkPackages::Filter::SemanticSearchMixin
+  EXACT_SEARCH_CANDIDATE_FLOOR = 10_000
+
   def semantic_work_package_ids
     vector = query_vector
     return [] if vector.nil?
@@ -49,20 +51,39 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
   # As we run this multiple times, Postgres can decide differently on whether to use the HNSW index
   # which could give us different results and counts.
   def nearest_work_package_ids(vector)
-    sql = WorkPackageEmbedding.work_package_ids_within_search_distance_sql(
-      vector,
-      slot: Llm::WorkPackages::SemanticSearch.active_semantic_index.slot,
-      work_packages: candidate_work_packages,
-      limit: search_limit
-    )
+    slot = Llm::WorkPackages::SemanticSearch.active_semantic_index.slot
+    candidates = candidate_work_packages
 
-    RequestStore.fetch([:semantic_search_work_package_ids, sql]) do
+    RequestStore.fetch([:semantic_search_work_package_ids, slot, vector, candidates.to_sql]) do
+      exact = exact_search?(candidates, slot)
+      sql = WorkPackageEmbedding.work_package_ids_within_search_distance_sql(vector,
+                                                                             slot:,
+                                                                             work_packages: candidates,
+                                                                             limit: search_limit,
+                                                                             exact:)
       WorkPackageEmbedding.with_search_timeout do
-        WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
+        if exact
+          WorkPackageEmbedding.connection.select_values(sql)
+        else
+          WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
+        end
       end
     rescue ActiveRecord::QueryCanceled
       []
     end
+  end
+
+  # With restrictive filters, the iterative scan would hit hnsw.max_scan_tuples and miss work packages.
+  def exact_search?(candidates, slot)
+    cap = exact_search_candidate_cap(slot)
+    capped = candidates.reorder(nil).select(:id).limit(cap).to_sql
+
+    WorkPackageEmbedding.connection.select_value("SELECT count(*) FROM (#{capped}) capped").to_i < cap
+  end
+
+  def exact_search_candidate_cap(slot)
+    [EXACT_SEARCH_CANDIDATE_FLOOR,
+     WorkPackageEmbedding.estimated_count(slot:) * search_limit / WorkPackageEmbedding::HNSW_MAX_SCAN_TUPLES].max
   end
 
   # Mirrors how Query::Results combines the filters, so that the LIMIT of the nearest
