@@ -260,7 +260,7 @@ module Import
     end
 
     def type_has_status?(type_variant, status)
-      type_variant.statuses(include_default: true).exists?(status.id)
+      type_variant.statuses.exists?(status.id)
     end
 
     def ensure_type_has_custom_fields(type_variant, jira_issue)
