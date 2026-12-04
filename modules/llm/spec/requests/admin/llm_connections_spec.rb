@@ -122,7 +122,7 @@ RSpec.describe "Admin LLM connection", :llm_server_helpers, :skip_csrf, :webmock
           expect(page).to have_css("a[href='#{llm_models_path}']", text: "Models")
         end
 
-        it "offers the Models and Feature configuration tabs" do
+        it "offers the Models and Feature configuration tabs", with_flag: { llm_connection: true, semantic_search: true } do
           get llm_connection_path
 
           expect(response.body).to include("llm-settings--tabs")
