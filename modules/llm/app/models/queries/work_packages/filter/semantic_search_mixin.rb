@@ -57,7 +57,11 @@ module Queries::WorkPackages::Filter::SemanticSearchMixin
     )
 
     RequestStore.fetch([:semantic_search_work_package_ids, sql]) do
-      WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
+      WorkPackageEmbedding.with_search_timeout do
+        WorkPackageEmbedding.with_iterative_index_scan { WorkPackageEmbedding.connection.select_values(sql) }
+      end
+    rescue ActiveRecord::QueryCanceled
+      []
     end
   end
 
