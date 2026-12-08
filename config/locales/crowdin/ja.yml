@@ -611,6 +611,7 @@ ja:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: 必須です。削除できません。
         cant_link_a_work_package_with_a_descendant: 親子関係にあるワークパッケージ間で関係の設定はできません。
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: この関係は循環依存になります。
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: は%{attribute} と一致しません。
@@ -1563,6 +1564,7 @@ ja:
         projects: プロジェクト
         server_url: Server URL
       configuration:
+        edit: Edit configuration
         new: New configuration
         title: Jira configuration
       connection_check:
@@ -1660,7 +1662,6 @@ ja:
         history: History
         import_blocked_error: Another Jira import run is currently in progress or awaiting review. Please complete or revert it before starting a new import.
         index:
-          button_edit_configuration: Edit configuration
           button_import_run: Import run
           description: You can import different sets of data with each import run. It is possible to undo an import run immediately after in review mode but not after finalizing.
         jobs:
@@ -1717,6 +1718,7 @@ ja:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
           open_history: Open the run history
@@ -1743,6 +1745,7 @@ ja:
           reverting: Reverting
         step_not_available: This action is not available for the current state of the import run.
         title: Import run
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort
@@ -3914,6 +3917,7 @@ ja:
         totals_removed_from_childless_work_packages: <a href="%{href}" target="_blank">バージョンアップデート</a>を伴う親でないワークパッケージに対して作業と進捗の合計が自動的に削除されます。 これはメンテナンス作業であり、無視することができます。
       total_percent_complete_mode_changed_to_simple_average: 子ワークパッケージの作業値が無視されています。
       total_percent_complete_mode_changed_to_work_weighted_average: "「予定時間」が含まれていない子ワークパッケージは無視されます。"
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: 関連するワークパッケージに変更を加えることで
       work_package_children_changed_times: 子 %{link}への変更によって
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3952,6 +3956,7 @@ ja:
       system_update: OpenProject システムの更新：
       total_percent_complete_mode_changed_to_simple_average: "%の計算 完全な合計は、単純な平均のみに基づいています。"
       total_percent_complete_mode_changed_to_work_weighted_average: 作業で加重された全体合計の%を計算します。
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 重複ワークパッケージの更新：
       work_package_parent_deleted: Parent removed
@@ -4140,10 +4145,12 @@ ja:
   label_delete_project: プロジェクトを削除
   label_delete_user: ユーザーを削除
   label_deleted: 削除された
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "（削除されたカスタムフィールド）"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(削除されたオプション)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

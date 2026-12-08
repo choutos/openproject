@@ -609,6 +609,7 @@ uk:
         blocked_domain: не допускається. Укажіть електронну адресу з іншого домену.
         cannot_delete_mapping: "– обов’язкове. Неможливо видалити."
         cant_link_a_work_package_with_a_descendant: Робочий пакет не може бути пов'язаний з одним з підзадач.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Це співвідношення створить кругову залежність.
         configured_via_env: Конфігурація цього об’єкта визначається за допомогою змінних середовища, і її не можна змінити під час виконання.
         confirmation: не збігається %{attribute}
@@ -1895,6 +1896,7 @@ uk:
         projects: Проєкти
         server_url: URL-адреса сервера
       configuration:
+        edit: Edit configuration
         new: Нова конфігурація
         title: Конфігурація Jira
       connection_check:
@@ -1992,7 +1994,6 @@ uk:
         history: Історія
         import_blocked_error: Зараз виконується або очікує на перевірку ще один цикл імпорту Jira. Завершіть або скасуйте його, якщо потрібно почати новий імпорт.
         index:
-          button_edit_configuration: Змінити конфігурацію
           button_import_run: Цикл імпорту
           description: Ви можете переносити різні набори даних у різних циклах імпорту. Цикл імпорту можна скасувати відразу після виконання в режимі перевірки, але не після завершення.
         jobs:
@@ -2049,6 +2050,7 @@ uk:
           JiraRevertImportJob:
             title: Скасування цього імпорту з Jira
         project_identifier_taken: 'Ви намагаєтесь імпортувати проєкт з ідентифікатором, який уже використовується: %{taken_identifier}. Будь ласка, оновіть ідентифікатор проєкту в Jira, а потім натисніть на кнопку «Повторити спробу».'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Цикл імпорту Jira не можна видалити, поки він виконується
         side_panel:
           open_history: Відкрити історію циклів
@@ -2075,6 +2077,7 @@ uk:
           reverting: Скасування внесених змін
         step_not_available: Ця дія недоступна для поточного статусу процесу імпорту.
         title: Цикл імпорту
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Трасування застосунку
           button_abort: Перервати
@@ -4400,6 +4403,7 @@ uk:
         totals_removed_from_childless_work_packages: Результати обчислення обсягу й прогресу виконання роботи автоматично вилучено з небатьківських пакетів робіт з <a href="%{href}" target="_blank">оновленням версії</a>. Це завдання з технічного обслуговування, і його можна ігнорувати.
       total_percent_complete_mode_changed_to_simple_average: Значення атрибута «Робота» дочірніх пакетів робіт ігноруються.
       total_percent_complete_mode_changed_to_work_weighted_average: Дочірні пакети робіт без атрибута «Робота» ігноруються.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: внесенням змін у пов’язаний пакет робіт
       work_package_children_changed_times: внесенням змін у дочірній елемент %{link}
       work_package_children_changed_values: через зміну значень у дочірньому пакеті робіт %{link}
@@ -4438,6 +4442,7 @@ uk:
       system_update: Оновлення системи OpenProject
       total_percent_complete_mode_changed_to_simple_average: Обчислення підсумків атрибута «% завершення» тепер ґрунтується на середньому арифметичному значень лише атрибута «% завершення».
       total_percent_complete_mode_changed_to_work_weighted_average: Під час обчислення підсумків атрибута «% завершення» тепер враховується значення атрибута «Робота».
+      type_changed: Status updated
       work_package_children_changed_values: Оновлено автоматично
       work_package_duplicate_closed: 'Дублікат пакета робіт оновлено:'
       work_package_parent_deleted: Батьківський об’єкт видалено
@@ -4626,10 +4631,12 @@ uk:
   label_delete_project: Видалити проект
   label_delete_user: Видалити користувача
   label_deleted: 'вилучено '
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(видалено спеціальне поле)"
   label_deleted_custom_item: "(видалене значення)"
   label_deleted_custom_option: "(параметр видалення)"
   label_deleted_label: "(видалена мітка)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(видалена версія)"
   label_departments: Організація
   label_departments_description_html: 'Визначте структуру своєї компанії, створюючи відділи й підвідділи в ієрархічному порядку. Це дасть змогу відобразити лінії підпорядкованості й підтримувати чіткий упорядкований огляд вашої організації в OpenProject. Ви також можете імпортувати наявну організаційну структуру за допомогою [синхронізації відділів з LDAP](ldap_docs_article).

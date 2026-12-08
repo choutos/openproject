@@ -609,6 +609,7 @@ de:
         blocked_domain: ist nicht als gültige Domain erlaubt. Bitte verwenden Sie eine E-Mail-Adresse aus einer anderen Domain.
         cannot_delete_mapping: ist erforderlich. Kann nicht gelöscht werden.
         cant_link_a_work_package_with_a_descendant: Ein Arbeitspaket kann nicht mit einer seiner Unteraufgaben verlinkt werden.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Diese Beziehung würde eine zyklische Abhängigkeit erzeugen.
         configured_via_env: Die Konfiguration dieses Objekts wird über Umgebungsvariablen verwaltet und kann zur Laufzeit nicht geändert werden.
         confirmation: stimmt nicht mit %{attribute} überein.
@@ -1671,6 +1672,7 @@ de:
         projects: Projekte
         server_url: Server-URL
       configuration:
+        edit: Edit configuration
         new: Neue Konfiguration
         title: Jira-Konfiguration
       connection_check:
@@ -1768,7 +1770,6 @@ de:
         history: Historie
         import_blocked_error: Ein anderer Jira-Importlauf wird gerade durchgeführt oder wartet auf die Überprüfung. Bitte schließen Sie ihn ab oder machen Sie ihn rückgängig, bevor Sie einen neuen Import starten.
         index:
-          button_edit_configuration: Konfiguration bearbeiten
           button_import_run: Importlauf
           description: Sie können bei jedem Importlauf verschiedene Datensätze importieren. Es ist möglich, einen Importlauf unmittelbar danach rückgängig zu machen, aber nicht nach dem Abschluss-Schritt.
         jobs:
@@ -1825,6 +1826,7 @@ de:
           JiraRevertImportJob:
             title: Import wird rückgängig gemacht
         project_identifier_taken: 'Sie versuchen ein Projekt mit einem bereits verwendeten Identifikator zu importieren: %{taken_identifier}. Bitte aktualisieren Sie die Projektkennung in Jira und klicken Sie dann auf Wiederholen.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Ein Jira-Import kann nicht entfernt werden während er läuft
         side_panel:
           open_history: Importverlauf öffnen
@@ -1851,6 +1853,7 @@ de:
           reverting: Rückgängig machen
         step_not_available: Diese Aktion ist für den aktuellen Status des Importvorgangs nicht verfügbar.
         title: Importlauf
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Anwendungsablauf
           button_abort: Abbrechen
@@ -4072,6 +4075,7 @@ de:
         totals_removed_from_childless_work_packages: Arbeits- und Fortschrittssummen werden bei der <a href="%{href}" target="_blank">Versionsaktualisierung</a> automatisch für nicht übergeordnete Arbeitspakete entfernt. Diese Änderung entstand durch ein Upgrade und kann ignoriert werden.
       total_percent_complete_mode_changed_to_simple_average: Arbeitswerte von Unteraufgaben werden ignoriert.
       total_percent_complete_mode_changed_to_work_weighted_average: Unteraufgaben ohne Arbeit werden ignoriert.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: nach Änderungen an einem zugehörigen Arbeitspaket
       work_package_children_changed_times: durch Änderungen an Unteraufgabe %{link}
       work_package_children_changed_values: durch Ändern von Werten innerhalb eines untergeordneten Arbeitspakets %{link}
@@ -4110,6 +4114,7 @@ de:
       system_update: 'OpenProject-Systemaktualisierung:'
       total_percent_complete_mode_changed_to_simple_average: Die Berechnung der Gesamtwerte für % abgeschlossen basiert jetzt auf dem einfachen Durchschnitt der % abgeschlossen-Werte.
       total_percent_complete_mode_changed_to_work_weighted_average: Die Berechnung der Gesamtwerte für % abgeschlossen wird jetzt nach Aufwand gewichtet.
+      type_changed: Status updated
       work_package_children_changed_values: Automatisch aktualisiert
       work_package_duplicate_closed: 'Dupliziertes Arbeitspaket aktualisiert:'
       work_package_parent_deleted: Elternelement entfernt
@@ -4298,10 +4303,12 @@ de:
   label_delete_project: Projekt löschen
   label_delete_user: Benutzer löschen
   label_deleted: gelöscht
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(gelöschtes benutzerdefiniertes Feld)"
   label_deleted_custom_item: "(gelöschter Wert)"
   label_deleted_custom_option: "(gelöschte Option)"
   label_deleted_label: "(gelöschte Bezeichnung)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(gelöschte Version)"
   label_departments: Organisation
   label_departments_description_html: 'Definieren Sie die Struktur Ihres Unternehmens, indem Sie Abteilungen und Unterabteilungen in hierarchischer Form anlegen. So können Sie Berichtslinien abbilden und einen klaren, strukturierten Überblick über Ihre Organisation in OpenProject behalten. Sie können auch eine bestehende Organisationsstruktur über [eine synchronisierte LDAP-Abteilung](ldap_docs_article) importieren.
@@ -5165,7 +5172,7 @@ de:
     title: Passwortänderung nicht möglich
   mail_subject_account_activation_request: Antrag auf %{value} Kontoaktivierung
   mail_subject_backup_ready: Ihr Backup steht bereit
-  mail_subject_backup_token_reset: Backup-Token zurücksetzen
+  mail_subject_backup_token_reset: Backup-Token zurückgesetzt
   mail_subject_incoming_email_error: Eine E-Mail, die Sie an OpenProject gesendet haben, konnte nicht verarbeitet werden
   mail_subject_lost_password: Ihr %{value} Kennwort
   mail_subject_register: Ihre %{value} Kontoaktivierung

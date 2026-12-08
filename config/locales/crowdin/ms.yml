@@ -611,6 +611,7 @@ ms:
         blocked_domain: is not allowed. Please use an email address from a different domain.
         cannot_delete_mapping: diperlukan. Tidak boleh dipadam.
         cant_link_a_work_package_with_a_descendant: Pakej kerja tidak boleh dipautkan ke salah satu subtugasnya.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Hubungan ini akan mencipta kebergantungan bulat.
         configured_via_env: The configuration of this object is managed through environment variables and can't be changed at runtime.
         confirmation: tidak sepadan dengan %{attribute}.
@@ -1565,6 +1566,7 @@ ms:
         projects: Projects
         server_url: Server URL
       configuration:
+        edit: Edit configuration
         new: New configuration
         title: Jira configuration
       connection_check:
@@ -1662,7 +1664,6 @@ ms:
         history: History
         import_blocked_error: Another Jira import run is currently in progress or awaiting review. Please complete or revert it before starting a new import.
         index:
-          button_edit_configuration: Edit configuration
           button_import_run: Import run
           description: You can import different sets of data with each import run. It is possible to undo an import run immediately after in review mode but not after finalizing.
         jobs:
@@ -1719,6 +1720,7 @@ ms:
           JiraRevertImportJob:
             title: Reverting this Jira import run
         project_identifier_taken: 'You are trying to import a project with an already used identifier: %{taken_identifier}. Please update the project identifier in Jira then click on Retry.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: A Jira import run cannot be removed while it is running
         side_panel:
           open_history: Open the run history
@@ -1745,6 +1747,7 @@ ms:
           reverting: Reverting
         step_not_available: This action is not available for the current state of the import run.
         title: Import run
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Application trace
           button_abort: Abort
@@ -3922,6 +3925,7 @@ ms:
         totals_removed_from_childless_work_packages: Jumlah kerja dan perkembangan dipadam untuk pakej kerja bukan induk secara automatik dengan <a href="%{href}" target="_blank">versi kemas kini</a>. Ini ialah tugasan penyelenggaraan dan boleh diabaikan dengan selamat.
       total_percent_complete_mode_changed_to_simple_average: Nilai kerja pakej kerja kanak-kanak diabaikan.
       total_percent_complete_mode_changed_to_work_weighted_average: Pakej kerja kanak-kanak tanpa Kerja diabaikan.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: dengan perubahan pada pakej kerja yang berkaitan
       work_package_children_changed_times: dengan perubahan pada anak %{link}
       work_package_children_changed_values: by changing values within child work package %{link}
@@ -3960,6 +3964,7 @@ ms:
       system_update: 'Kemas kini sistem OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: Pengiraan % Jumlah lengkap sekarang berdasarkan purata mudah hanya % nilai Lengkap.
       total_percent_complete_mode_changed_to_work_weighted_average: Pengiraan % Jumlah lengkap kini ditimbang mengikut Kerja.
+      type_changed: Status updated
       work_package_children_changed_values: Updated automatically
       work_package_duplicate_closed: 'Pakej kerja pendua dikemas kini:'
       work_package_parent_deleted: Parent removed
@@ -4148,10 +4153,12 @@ ms:
   label_delete_project: Padam projek
   label_delete_user: Padam pengguna
   label_deleted: dipadam
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(ruang tersuai yang telah dipadam)"
   label_deleted_custom_item: "(deleted value)"
   label_deleted_custom_option: "(pilihan yang telah dipadam)"
   label_deleted_label: "(deleted label)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(deleted version)"
   label_departments: Organization
   label_departments_description_html: 'Define your company’s structure by creating departments and sub-departments in a hierarchical way. This allows you to reflect reporting lines and maintain a clear, structured overview of your organization within OpenProject. You can also import an existing organization structure through [LDAP department synchronization](ldap_docs_article).

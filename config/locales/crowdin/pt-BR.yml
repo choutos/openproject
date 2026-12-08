@@ -609,6 +609,7 @@ pt-BR:
         blocked_domain: não é permitido. Use um endereço de e-mail de outro domínio.
         cannot_delete_mapping: é obrigatório. Não pode ser excluído.
         cant_link_a_work_package_with_a_descendant: Um pacote de trabalho não pode ser vinculado a uma das suas subtarefas.
+        changed_together_with_type: cannot be changed together with the type. Change the type first, then the status.
         circular_dependency: Esta relação vai criar uma dependência circular.
         configured_via_env: A configuração deste objeto é gerenciada por variáveis de ambiente e não pode ser alterada em tempo de execução.
         confirmation: não coincide com %{attribute}.
@@ -1671,6 +1672,7 @@ pt-BR:
         projects: Projetos
         server_url: URL do servidor
       configuration:
+        edit: Edit configuration
         new: Nova configuração
         title: Configuração do Jira
       connection_check:
@@ -1768,7 +1770,6 @@ pt-BR:
         history: Histórico
         import_blocked_error: Outra execução de importação do Jira está em andamento ou aguardando revisão. Conclua ou reverta-a antes de iniciar uma nova importação.
         index:
-          button_edit_configuration: Editar configuração
           button_import_run: Execução de importação
           description: Você pode importar diferentes conjuntos de dados em cada execução de importação. É possível desfazer uma execução de importação imediatamente após o modo de revisão, mas não após a finalização.
         jobs:
@@ -1825,6 +1826,7 @@ pt-BR:
           JiraRevertImportJob:
             title: Revertendo esta execução de importação do Jira
         project_identifier_taken: 'Você está tentando importar um projeto com um identificador já em uso: %{taken_identifier}. Atualize o identificador do projeto no Jira e clique em Tentar novamente.'
+        project_variants_not_allowed: The type "%{type}" does not allow project-specific variants. Allow them in the type's settings, then retry the import.
         remove_error: Uma importação do Jira não pode ser removida enquanto estiver em execução
         side_panel:
           open_history: Abrir o histórico de execuções
@@ -1851,6 +1853,7 @@ pt-BR:
           reverting: Revertendo
         step_not_available: Esta ação não está disponível no estado atual da execução da importação.
         title: Execução de importação
+        type_variant_description: Imported from Jira project %{project_name}
         wizard:
           application_trace: Rastreamento do aplicativo
           button_abort: Interromper
@@ -4074,6 +4077,7 @@ pt-BR:
         totals_removed_from_childless_work_packages: Os totais de trabalho e progresso foram removidos automaticamente para pacotes de trabalho que não são principais com a <a href="%{href}" target="_blank">atualização de versão</a>. Esta é uma tarefa de manutenção e pode ser ignorada com segurança.
       total_percent_complete_mode_changed_to_simple_average: Os valores de trabalho dos pacotes de trabalho filhos são ignorados.
       total_percent_complete_mode_changed_to_work_weighted_average: Pacotes de trabalho infantil sem Trabalho são ignorados.
+      type_changed: to the default status of type %{type}
       unaccessable_work_package_changed: por alterações a um pacote de trabalho relacionado
       work_package_children_changed_times: por alterações ao secundário %{link}
       work_package_children_changed_values: ao alterar valores no pacote de trabalho filho %{link}
@@ -4112,6 +4116,7 @@ pt-BR:
       system_update: 'Atualização do sistema OpenProject:'
       total_percent_complete_mode_changed_to_simple_average: O cálculo dos totais de % de conclusão agora é feito com base na média simples dos valores de % de conclusão.
       total_percent_complete_mode_changed_to_work_weighted_average: O cálculo dos totais de % de conclusão agora é ponderado pelo Trabalho.
+      type_changed: Status updated
       work_package_children_changed_values: Atualizado automaticamente
       work_package_duplicate_closed: 'Pacote de trabalho duplicado atualizado:'
       work_package_parent_deleted: Pai removido
@@ -4300,10 +4305,12 @@ pt-BR:
   label_delete_project: Excluir projeto
   label_delete_user: Excluir usuário
   label_deleted: excluído
+  label_deleted_category: "(deleted category)"
   label_deleted_custom_field: "(campo personalizado excluído)"
   label_deleted_custom_item: "(valor excluído)"
   label_deleted_custom_option: "(opção excluída)"
   label_deleted_label: "(rótulo excluído)"
+  label_deleted_type: "(deleted type)"
   label_deleted_version: "(versão excluída)"
   label_departments: Organização
   label_departments_description_html: 'Defina a estrutura da sua empresa criando departamentos e subdepartamentos de forma hierárquica. Isso permite refletir as linhas de reporte e manter uma visão clara e estruturada da sua organização no OpenProject. Você também pode importar uma estrutura organizacional existente por meio da [sincronização de departamento LDAP](ldap_docs_article).
