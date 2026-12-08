@@ -33,7 +33,7 @@ RSpec.describe Import::JiraCreateTypesJob do
   include_context "with a jira demo issue"
 
   def references
-    Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Type")
+    jira_import.references.where(op_entity_class: "Type")
   end
 
   describe "#perform" do

@@ -33,7 +33,7 @@ RSpec.describe Import::JiraCreateLabelsJob do
   include_context "with a jira demo issue"
 
   def references
-    Import::JiraOpenProjectReference.where(jira_import:, op_entity_class: "Label")
+    jira_import.references.where(op_entity_class: "Label")
   end
 
   describe "#perform" do

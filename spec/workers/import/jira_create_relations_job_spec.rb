@@ -67,8 +67,8 @@ RSpec.describe Import::JiraCreateRelationsJob,
         # This means: "KIWNEU1-1 tests DPPP-6" (or "DPPP-6 is tested by KIWNEU1-1")
         expect { create_relations }.to change(Relation, :count).by(1)
 
-        current_wp = jira_import.find_op_leg(jira_issue)
-        linked_wp = jira_import.find_op_leg(jira_linked_issue)
+        current_wp = jira_import.references.find_op_leg(jira_issue)
+        linked_wp = jira_import.references.find_op_leg(jira_linked_issue)
 
         relation = Relation.last
         expect(relation.relation_type).to eq(Relation::TYPE_RELATES)
@@ -119,8 +119,8 @@ RSpec.describe Import::JiraCreateRelationsJob,
         end
       end
 
-      let(:cloning_wp) { jira_import.find_op_leg(jira_issue) }
-      let(:cloned_wp) { jira_import.find_op_leg(jira_cloned_issue) }
+      let(:cloning_wp) { jira_import.references.find_op_leg(jira_issue) }
+      let(:cloned_wp) { jira_import.references.find_op_leg(jira_cloned_issue) }
       let(:expected_description) do
         "#{cloning_wp.formatted_id} clones #{cloned_wp.formatted_id} / " \
           "#{cloned_wp.formatted_id} is cloned by #{cloning_wp.formatted_id}"
@@ -191,8 +191,8 @@ RSpec.describe Import::JiraCreateRelationsJob,
       it "describes the relation only once" do
         create_relations
 
-        relating_wp = jira_import.find_op_leg(jira_issue)
-        related_wp = jira_import.find_op_leg(jira_related_issue)
+        relating_wp = jira_import.references.find_op_leg(jira_issue)
+        related_wp = jira_import.references.find_op_leg(jira_related_issue)
         expect(Relation.last.description).to eq("#{relating_wp.formatted_id} relates to #{related_wp.formatted_id}")
       end
     end
@@ -249,8 +249,8 @@ RSpec.describe Import::JiraCreateRelationsJob,
         # This means: "DPPP-6 blocks DPPP-10"
         expect { create_relations }.to change(Relation, :count).by(1)
 
-        blocker_wp = jira_import.find_op_leg(jira_issue)
-        blocked_wp = jira_import.find_op_leg(jira_blocked_issue)
+        blocker_wp = jira_import.references.find_op_leg(jira_issue)
+        blocked_wp = jira_import.references.find_op_leg(jira_blocked_issue)
 
         relation = Relation.last
         expect(relation.canonical_type).to eq(Relation::TYPE_BLOCKS)
@@ -312,8 +312,8 @@ RSpec.describe Import::JiraCreateRelationsJob,
         # This means: "DPPP-6 duplicates DPPP-11"
         expect { create_relations }.to change(Relation, :count).by(1)
 
-        current_wp = jira_import.find_op_leg(jira_issue)
-        duplicate_wp = jira_import.find_op_leg(jira_duplicate_issue)
+        current_wp = jira_import.references.find_op_leg(jira_issue)
+        duplicate_wp = jira_import.references.find_op_leg(jira_duplicate_issue)
 
         relation = Relation.last
         expect(relation.canonical_type).to eq(Relation::TYPE_DUPLICATES)
