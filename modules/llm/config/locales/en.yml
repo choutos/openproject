@@ -439,6 +439,13 @@ en:
       supported: "supported"
       unknown: "not verified"
       unsupported: "not supported"
+  ee:
+    features:
+      semantic_search: "Semantic search"
+    upsell:
+      semantic_search:
+        description: "Find work packages by meaning, not just keywords. Describe what you're looking for in your own words."
+        title: "Semantic search"
   menus:
     admin:
       llm_connection: "LLM settings"
