@@ -37,6 +37,7 @@ class StatusesController < ApplicationController
   layout "admin"
 
   before_action :require_admin
+  before_action :find_status, only: %i[delete_dialog destroy]
 
   def index
     @query = load_query
@@ -72,7 +73,19 @@ class StatusesController < ApplicationController
     end
   end
 
+  def delete_dialog
+    respond_with_dialog(
+      if deletion_blockers.any?
+        Statuses::CannotDeleteDialogComponent.new(@status, blockers: deletion_blockers)
+      else
+        Statuses::DeleteDialogComponent.new(@status)
+      end
+    )
+  end
+
   def destroy
+    return refuse_deletion if deletion_blockers.any?
+
     type, message = destroy_status
     flash[type] = message
     redirect_to action: "index", status: :see_other
@@ -94,54 +107,34 @@ class StatusesController < ApplicationController
 
   protected
 
-  def destroy_status
-    status = Status.find(params.expect(:id))
-    refusal = deletion_refusal(status)
-    return [:error, refusal] if refusal
+  def find_status
+    @status = Status.find(params.expect(:id))
+  end
 
-    if status.destroy
+  def deletion_blockers
+    @deletion_blockers ||= Statuses::DeletionBlockers.new(@status)
+  end
+
+  # Something may have started using the status while its deletion dialog was open.
+  def refuse_deletion
+    respond_with_dialog(Statuses::CannotDeleteDialogComponent.new(@status, blockers: deletion_blockers),
+                        status: :unprocessable_content) do |format|
+      format.html do
+        flash[:error] = I18n.t("statuses.cannot_delete_dialog.heading", name: @status.name)
+        redirect_to action: "index", status: :see_other
+      end
+    end
+  end
+
+  def destroy_status
+    if @status.destroy
       [:notice, I18n.t(:notice_successful_delete)]
     else
-      [:error, status.errors.full_messages.to_sentence]
+      [:error, @status.errors.full_messages.to_sentence]
     end
   rescue StandardError
     [:error, I18n.t(:error_unable_delete_status)]
   end
-
-  def deletion_refusal(status)
-    return I18n.t(:error_unable_delete_default_status) if status.is_default?
-
-    (work_package_blockers(status) + workflow_blockers(status)).presence
-  end
-
-  def work_package_blockers(status)
-    work_packages = WorkPackage.where(status:)
-    count = work_packages.count
-    return [] if count.zero?
-
-    url = work_packages_path(query_props: { f: [{ n: "status", o: "=", v: [status.id.to_s] }] }.to_json)
-    [sanitized_message(I18n.t("statuses.destroy.work_packages_html", count:, url:))] +
-      archived_projects_blockers(work_packages)
-  end
-
-  # Work packages of archived projects are missing from the list the message links to.
-  def archived_projects_blockers(work_packages)
-    projects = Project.archived.where(id: work_packages.select(:project_id))
-    return [] if projects.empty?
-
-    [sanitized_message(I18n.t(:error_can_not_delete_in_use_archived_work_packages,
-                              archived_projects_urls: helpers.archived_projects_urls_for(projects)))]
-  end
-
-  def workflow_blockers(status)
-    count = status.defaulting_workflows.count
-    return [] if count.zero?
-
-    url = helpers.status_default_workflows_filter_path(status)
-    [sanitized_message(I18n.t("statuses.destroy.workflows_html", count:, url:))]
-  end
-
-  def sanitized_message(html) = helpers.sanitize(html, attributes: %w(href target rel))
 
   def render_move_success
     @query = Queries::Statuses::StatusQuery.new(user: current_user)

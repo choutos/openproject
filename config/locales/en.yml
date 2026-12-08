@@ -3676,7 +3676,6 @@ en:
   error_scm_not_found: "The entry or revision was not found in the repository."
   error_token_authenticity: "Unable to verify Cross-Site Request Forgery token. Did you try to submit data on multiple browsers or tabs? Please close all tabs and try again."
   error_type_could_not_be_saved: "Type could not be saved"
-  error_unable_delete_default_status: "Unable to delete the default work package status. Please select another default work package status before deleting the current one."
   error_unable_delete_status: "The work package status cannot be deleted since it is used by at least one work package."
   error_unable_delete_wiki: "Unable to delete the wiki page."
   error_unable_to_connect: "Unable to connect (%{value})"
@@ -7394,13 +7393,26 @@ en:
   status_registered: registered
 
   statuses:
-    destroy:
-      work_packages_html:
-        one: '%{count} work package still uses this status. See it in <a target="_blank" href="%{url}">this view</a>.'
-        other: '%{count} work packages still use this status. See them in <a target="_blank" href="%{url}">this view</a>.'
-      workflows_html:
-        one: '%{count} workflow still uses this status as its default. See it in <a target="_blank" href="%{url}">this view</a>.'
-        other: '%{count} workflows still use this status as their default. See them in <a target="_blank" href="%{url}">this view</a>.'
+    cannot_delete_dialog:
+      title: "Status cannot be deleted"
+      heading: "“%{name}” cannot be deleted"
+      global_default: "It is the default status. Make another status the default first."
+      work_packages:
+        one: "%{count} work package still uses it."
+        other: "%{count} work packages still use it."
+      archived_projects_html: "Some of them are in archived projects, which have to be reactivated first: %{projects}."
+      workflows:
+        one: "%{count} workflow uses it as its default status."
+        other: "%{count} workflows use it as their default status."
+      show_work_packages: "Show work packages"
+      show_workflows: "Show workflows"
+    delete_dialog:
+      title: "Delete status"
+      heading: "Permanently delete “%{name}”?"
+      description: "This cannot be undone."
+      workflows:
+        one: "It will be removed from %{count} workflow."
+        other: "It will be removed from %{count} workflows."
     edit:
       captions:
         category:

@@ -352,6 +352,7 @@ Rails.application.routes.draw do
   resources :statuses, except: :show do
     member do
       put :move
+      get :delete_dialog
     end
   end
 

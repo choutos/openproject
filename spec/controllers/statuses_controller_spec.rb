@@ -333,7 +333,7 @@ RSpec.describe StatusesController do
       end
 
       it "display a flash error message" do
-        expect(flash[:error]).to contain_exactly(a_string_starting_with("1 work package still uses this status."))
+        expect(flash[:error]).to eq("“#{status.name}” cannot be deleted")
       end
 
       it_behaves_like "redirects to index page"
@@ -354,7 +354,7 @@ RSpec.describe StatusesController do
       end
 
       it "shows the right flash message" do
-        expect(flash[:error]).to eq(I18n.t("error_unable_delete_default_status"))
+        expect(flash[:error]).to eq("“#{status_default.name}” cannot be deleted")
       end
 
       it_behaves_like "redirects to index page"
