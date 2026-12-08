@@ -31,7 +31,7 @@ require "spec_helper"
 require_module_spec_helper
 
 RSpec.describe "Admin semantic indexes", :skip_csrf,
-               type: :rails_request, with_ee: %i[semantic_search],
+               type: :rails_request, with_ee: %i[text_assistant],
                with_flag: { llm_connection: true, semantic_search: true },
                with_settings: { llm_features_enabled: true } do
   include_context "with an embedding model offered"

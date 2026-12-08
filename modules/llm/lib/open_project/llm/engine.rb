@@ -56,7 +56,7 @@ module OpenProject::Llm
                OpenProject::FeatureDecisions.semantic_search_active?
            },
            caption: :"menus.admin.semantic_search",
-           enterprise_feature: "semantic_search",
+           enterprise_feature: "text_assistant",
            parent: :ai,
            after: :text_actions
     end

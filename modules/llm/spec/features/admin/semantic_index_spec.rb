@@ -35,7 +35,7 @@ require_module_spec_helper
 RSpec.describe "Semantic index administration",
                :js, :llm_server_helpers, :selenium, :webmock,
                driver: :firefox_de,
-               with_ee: %i[semantic_search],
+               with_ee: %i[text_assistant],
                with_flag: { llm_connection: true, semantic_search: true } do
   include Components::Autocompleter::NgSelectAutocompleteHelpers
 
