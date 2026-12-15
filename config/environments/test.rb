@@ -93,10 +93,13 @@ Rails.application.configure do
   # Highlight code that triggered database queries in logs.
   config.active_record.verbose_query_logs = true
 
-  # Rotate the test log so the disk is never filled
-  config.logger = ActiveSupport::TaggedLogging.new(
-    ActiveSupport::Logger.new(Rails.root.join("log/test.log"), 3, 150.megabytes)
-  )
+  # Rotate the test log so the disk is never filled. When RAILS_LOG_TO_STDOUT
+  # is set (e.g. read-only staged trees), keep logging on STDOUT instead.
+  unless ENV["RAILS_LOG_TO_STDOUT"].present?
+    config.logger = ActiveSupport::TaggedLogging.new(
+      ActiveSupport::Logger.new(Rails.root.join("log/test.log"), 3, 150.megabytes)
+    )
+  end
 
   # Tell Active Support which deprecation messages to disallow.
   config.active_support.disallowed_deprecation_warnings = []
