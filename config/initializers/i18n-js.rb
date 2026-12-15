@@ -27,9 +27,10 @@
 # See COPYRIGHT and LICENSE files for more details.
 #++
 
-# Auto-build js translations in dev mode
+# Auto-build js translations in dev mode (skipped when
+# RAILS_DISABLE_I18N_JS_LISTEN is set, e.g. read-only staged trees)
 Rails.application.config.after_initialize do
-  if Rails.env.development?
+  if Rails.env.development? && ENV["RAILS_DISABLE_I18N_JS_LISTEN"].blank?
     require "i18n-js/listen"
     I18nJS.listen(locales_dir: Rails.root.glob("modules/**/config/locales") + [Rails.root.join("config/locales")])
   end
