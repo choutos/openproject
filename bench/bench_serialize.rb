@@ -14,6 +14,13 @@
 # bench/golden_digest.txt (recorded on the pristine tree). Any mismatch
 # aborts before timing, so a "faster" candidate that changes output is
 # rejected by the metric itself.
+#
+# The digest is state-independent: before hashing, values that track database
+# row identity or mutable timestamps are stripped (id, lockVersion,
+# createdAt, updatedAt) and digit runs inside href values are replaced with
+# "N". Those fields shift across cluster rebuilds while the representer's
+# semantic payload is unaffected, so removing them keeps the guard both
+# strict about semantics and stable across independent evaluator clusters.
 require 'digest'
 require 'json'
 
@@ -24,11 +31,37 @@ project = Project.find_by(identifier: 'bench') or raise 'no bench project'
 wps = WorkPackage.where(project: project).order(:id).limit(100).to_a
 raise "bench set too small (#{wps.size}/100)" unless wps.size == 100
 
+VOLATILE_KEY = /\A(id|lockVersion|createdAt|updatedAt)\z/
+
+canonicalize = lambda do |obj|
+  case obj
+  when Hash
+    out = {}
+    obj.each do |key, value|
+      next if key.match?(VOLATILE_KEY)
+      out[key] = if key == 'href' && value.is_a?(String)
+                   value.gsub(%r{/\d+}, '/N')
+                 else
+                   canonicalize.call(value)
+                 end
+    end
+    out
+  when Array then obj.map { |entry| canonicalize.call(entry) }
+  else obj
+  end
+end
+
 serialize = lambda do |wp|
   ::API::V3::WorkPackages::WorkPackageRepresenter.create(wp, current_user: admin).to_json
 end
 
-digest = Digest::SHA256.hexdigest(wps.first(5).map(&serialize).join("\x00"))
+# Canonicalization is guard-only: the timed loop must measure serialization,
+# not the digest machinery.
+serialize_canonical = lambda do |wp|
+  JSON.generate(canonicalize.call(JSON.parse(serialize.call(wp))))
+end
+
+digest = Digest::SHA256.hexdigest(wps.first(5).map(&serialize_canonical).join("\x00"))
 raise "bench: golden mismatch (#{digest})" unless digest == golden
 
 passes = Integer(ENV.fetch('SWARM_PASSES', '2'))
